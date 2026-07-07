@@ -1,0 +1,41 @@
+import numpy as np 
+import pandas as pd
+import seaborn as sn
+import matplotlib.pyplot as plt
+import warnings 
+from IPython.display import display
+from sqlalchemy import create_engine
+warnings.filterwarnings('ignore')
+
+#đọc dữ liệu gốc 
+churn_df = pd.read_csv(r"E:\ttcs\churn\Customer_churn_raw.xlsx", encoding="ISO-8859-1) 
+churn_df.head()
+
+#chekc data
+print(churn_df.shape)
+print(churn_df.isnull().sum()) #dem du lieu thieu 
+#rename columns 
+churn_df = churn_df.rename(columns={
+  "Call  Failure": "call_failure",
+    "Complains": "complains", 
+    "Subscription  Length": "subs_len",
+    "Charge  Amount": "charge_amount",
+    "Seconds of Use": "seconds_of_use",
+    "Frequency of use": "freq_of_use",
+    "Frequency of SMS": "freq_of_sms",
+    "Distinct Called Numbers": "distinct_call_nums",
+    "Age Group": "age_group",
+    "Tariff Plan": "tariff_plan",
+    "Status": "status",
+    "Age": "age",
+    "Customer Value": "customer_value"
+})
+churn_df.columns 
+churn_df.head()
+
+cols_3 = churn_df[['call_failure', 'complains', 'subs_len']]
+cols_3
+
+cols_3.info()
+cols_3. describe()
+cols_3.isna().sum()
